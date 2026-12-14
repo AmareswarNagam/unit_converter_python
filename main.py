@@ -58,7 +58,7 @@ with tab1:
             key="to_length_unit",
         )
 
-        lenght_submit = st.form_submit_button(label="convert", key="length_convert")
+        lenght_submit = st.form_submit_button(label="Convert", key="length_convert")
 
     if lenght_submit:
         st.session_state.length_result = convert_length(
@@ -97,7 +97,7 @@ with tab2:
             key="to_weight_unit",
         )
 
-        weight_submit = st.form_submit_button(label="convert", key="weight_convert")
+        weight_submit = st.form_submit_button(label="Convert", key="weight_convert")
 
     if weight_submit:
         st.session_state.weight_result = convert_weight(
@@ -136,7 +136,7 @@ with tab3:
             key="to_temp_unit",
         )
 
-        temp_submit = st.form_submit_button(label="convert", key="temp_convert")
+        temp_submit = st.form_submit_button(label="Convert", key="temp_convert")
         
     if temp_submit:
         st.session_state.temp_result = convert_temp(
