@@ -1,11 +1,10 @@
 import streamlit as st
-from typing import cast # informs the type checker about the type you expect
+from typing import cast  # informs the type checker about the type you expect
 
 # This returns the value unchanged. To the type checker this signals that the return value has the designated type, but at runtime we intentionally don’t check anything (we want this to be as fast as possible).
 # The "casting" only takes place in the type-checking system, not at runtime.
 
 from converter import convert_length, convert_weight, convert_temp
-
 
 st.set_page_config(
     page_title="Unit Converter",
@@ -16,12 +15,31 @@ st.set_page_config(
 
 st.title("Unit Converter")
 
+if "length_result" not in st.session_state:
+    st.session_state.length_result = None
+if "weight_result" not in st.session_state:
+    st.session_state.weight_result = None
+if "temp_result" not in st.session_state:
+    st.session_state.temp_result = None
+
+
+def reset(quantity):
+    st.session_state[f"{quantity}_input"] = 0.0
+    st.session_state[f"from_{quantity}_unit"] = None
+    st.session_state[f"to_{quantity}_unit"] = None
+    st.session_state[f"{quantity}_result"] = None
+
+
 tab1, tab2, tab3 = st.tabs(["Length", "Weight", "Temperature"])
 
 with tab1:
     with st.form("length", border=False):
         unit_input = st.number_input(
-            "Enter the length to be converted", value=0.0, min_value=0.0, required=True, key="length_input"
+            "Enter the length to be converted",
+            value=0.0,
+            min_value=0.0,
+            required=True,
+            key="length_input",
         )
         convert_from = st.selectbox(
             "Unit to convert from",
@@ -40,18 +58,27 @@ with tab1:
             key="to_length_unit",
         )
 
-        if submit := st.form_submit_button(label="convert", key="length_convert"):
-            converted_length = convert_length(
-                unit_input, cast(str, convert_from), cast(str, convert_to)
-            )
-            st.success(
-                f"{unit_input} {convert_from} = {converted_length} {convert_to}"
-            )
+        lenght_submit = st.form_submit_button(label="convert", key="length_convert")
+
+    if lenght_submit:
+        st.session_state.length_result = convert_length(
+            unit_input, cast(str, convert_from), cast(str, convert_to)
+        )
+
+    if st.session_state.get("length_result"):
+        st.success(
+            f"{unit_input} {convert_from} = {st.session_state.length_result} {convert_to}"
+        )
+        st.button("Reset", on_click=reset, args=("length",), key="lenght_reset")
 
 with tab2:
     with st.form("weight", border=False):
         unit_input = st.number_input(
-            "Enter the weight to be converted", value=0.0, min_value=0.0, required=True, key="weight_input"
+            "Enter the weight to be converted",
+            value=0.0,
+            min_value=0.0,
+            required=True,
+            key="weight_input",
         )
         convert_from = st.selectbox(
             "Unit to convert from",
@@ -70,18 +97,27 @@ with tab2:
             key="to_weight_unit",
         )
 
-        if submit := st.form_submit_button(label="convert", key="weight_convert"):
-            converted_weight = convert_weight(
-                unit_input, cast(str, convert_from), cast(str, convert_to)
-            )
-            st.success(
-                f"{unit_input} {convert_from} = {converted_weight} {convert_to}"
-            )
+        weight_submit = st.form_submit_button(label="convert", key="weight_convert")
+
+    if weight_submit:
+        st.session_state.weight_result = convert_weight(
+            unit_input, cast(str, convert_from), cast(str, convert_to)
+        )
+
+    if st.session_state.get("weight_result"):
+        st.success(
+            f"{unit_input} {convert_from} = {st.session_state.weight_result} {convert_to}"
+        )
+        st.button("Reset", on_click=reset, args=("weight",), key="weight_reset")
+            
 
 with tab3:
     with st.form("temp", border=False):
         unit_input = st.number_input(
-            "Enter the temperature to be converted", value=0.0, required=True, key="temp_input"
+            "Enter the temperature to be converted",
+            value=0.0,
+            required=True,
+            key="temp_input",
         )
         convert_from = st.selectbox(
             "Unit to convert from",
@@ -100,10 +136,15 @@ with tab3:
             key="to_temp_unit",
         )
 
-        if submit := st.form_submit_button(label="convert", key="temp_convert"):
-            converted_temp = convert_temp(
-                unit_input, cast(str, convert_from), cast(str, convert_to)
-            )
-            st.success(
-                f"{unit_input} {convert_from} = {converted_temp} {convert_to}"
-            )
+        temp_submit = st.form_submit_button(label="convert", key="temp_convert")
+        
+    if temp_submit:
+        st.session_state.temp_result = convert_temp(
+            unit_input, cast(str, convert_from), cast(str, convert_to)
+        )
+
+    if st.session_state.get("temp_result"):
+        st.success(
+            f"{unit_input} {convert_from} = {st.session_state.temp_result} {convert_to}"
+        )
+        st.button("Reset", on_click=reset, args=("temp",), key="temp_reset")
