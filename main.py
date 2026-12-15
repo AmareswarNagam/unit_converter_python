@@ -9,6 +9,7 @@ from converter import convert_length, convert_weight, convert_temp
 st.set_page_config(
     page_title="Unit Converter",
     layout="centered",
+    page_icon="🔁",
     initial_sidebar_state="collapsed",
 )
 
@@ -60,6 +61,7 @@ with tab1:
 
         lenght_submit = st.form_submit_button(label="Convert", key="length_convert")
 
+# Inside the form, define input widgets and the submit button; outside the form, process submitted data, perform calculations, display results, and handle other actions.
     if lenght_submit:
         st.session_state.length_result = convert_length(
             unit_input, cast(str, convert_from), cast(str, convert_to)
