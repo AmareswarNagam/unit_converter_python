@@ -37,7 +37,7 @@ with tab1:
     with st.form("length", border=False):
         unit_input = st.number_input(
             "Enter the length to be converted",
-            value=0.0,
+            value="min",
             min_value=0.0,
             required=True,
             key="length_input",
@@ -59,25 +59,25 @@ with tab1:
             key="to_length_unit",
         )
 
-        lenght_submit = st.form_submit_button(label="Convert", key="length_convert")
+        length_submit = st.form_submit_button(label="Convert", key="length_convert")
 
 # Inside the form, define input widgets and the submit button; outside the form, process submitted data, perform calculations, display results, and handle other actions.
-    if lenght_submit:
-        st.session_state.length_result = convert_length(
+    if length_submit:        
+        converted_length = convert_length(
             unit_input, cast(str, convert_from), cast(str, convert_to)
         )
 
+        st.session_state.length_result = f"{unit_input} {convert_from} = {converted_length} {convert_to}"
+
     if st.session_state.get("length_result"):
-        st.success(
-            f"{unit_input} {convert_from} = {st.session_state.length_result} {convert_to}"
-        )
-        st.button("Reset", on_click=reset, args=("length",), key="lenght_reset")
+        st.success(st.session_state.length_result)
+        st.button("Reset", on_click=reset, args=("length",), key="length_reset")
 
 with tab2:
     with st.form("weight", border=False):
         unit_input = st.number_input(
             "Enter the weight to be converted",
-            value=0.0,
+            value="min",
             min_value=0.0,
             required=True,
             key="weight_input",
@@ -102,14 +102,14 @@ with tab2:
         weight_submit = st.form_submit_button(label="Convert", key="weight_convert")
 
     if weight_submit:
-        st.session_state.weight_result = convert_weight(
+        converted_weight = convert_weight(
             unit_input, cast(str, convert_from), cast(str, convert_to)
         )
 
+        st.session_state.weight_result = f"{unit_input} {convert_from} = {converted_weight} {convert_to}"
+
     if st.session_state.get("weight_result"):
-        st.success(
-            f"{unit_input} {convert_from} = {st.session_state.weight_result} {convert_to}"
-        )
+        st.success(st.session_state.weight_result)
         st.button("Reset", on_click=reset, args=("weight",), key="weight_reset")
             
 
@@ -141,12 +141,11 @@ with tab3:
         temp_submit = st.form_submit_button(label="Convert", key="temp_convert")
         
     if temp_submit:
-        st.session_state.temp_result = convert_temp(
+        converted_weight = convert_temp(
             unit_input, cast(str, convert_from), cast(str, convert_to)
         )
 
+        st.session_state.temp_result = f"{unit_input} {convert_from} = {converted_weight} {convert_to}"
     if st.session_state.get("temp_result"):
-        st.success(
-            f"{unit_input} {convert_from} = {st.session_state.temp_result} {convert_to}"
-        )
+        st.success(st.session_state.temp_result)
         st.button("Reset", on_click=reset, args=("temp",), key="temp_reset")
