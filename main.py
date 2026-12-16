@@ -4,7 +4,7 @@ from typing import cast  # informs the type checker about the type you expect
 # This returns the value unchanged. To the type checker this signals that the return value has the designated type, but at runtime we intentionally don’t check anything (we want this to be as fast as possible).
 # The "casting" only takes place in the type-checking system, not at runtime.
 
-from converter import convert_length, convert_weight, convert_temp
+from converter import convert_length, convert_weight, convert_temp, convert_time
 
 st.set_page_config(
     page_title="Unit Converter",
@@ -22,6 +22,8 @@ if "weight_result" not in st.session_state:
     st.session_state.weight_result = None
 if "temp_result" not in st.session_state:
     st.session_state.temp_result = None
+if "time_result" not in st.session_state:
+    st.session_state.time_result = None
 
 
 def reset(quantity):
@@ -31,7 +33,7 @@ def reset(quantity):
     st.session_state[f"{quantity}_result"] = None
 
 
-tab1, tab2, tab3 = st.tabs(["Length", "Weight", "Temperature"])
+tab1, tab2, tab3, tab4 = st.tabs(["Length", "Weight", "Temperature", "Time"])
 
 with tab1:
     with st.form("length", border=False):
@@ -44,7 +46,7 @@ with tab1:
         )
         convert_from = st.selectbox(
             "Unit to convert from",
-            ("mm", "cm", "m", "km"),
+            ("mm", "cm", "m", "km", "mi", "in", "yd","ft"),
             index=None,
             placeholder="Select unit",
             required=True,
@@ -52,7 +54,7 @@ with tab1:
         )
         convert_to = st.selectbox(
             "Unit to convert to",
-            ("mm", "cm", "m", "km"),
+            ("mm", "cm", "m", "km", "mi", "in", "yd","ft"),
             index=None,
             placeholder="Select unit",
             required=True,
@@ -84,7 +86,7 @@ with tab2:
         )
         convert_from = st.selectbox(
             "Unit to convert from",
-            ("mg", "g", "kg"),
+            ("mg", "g", "kg", "oz", "lb"),
             index=None,
             placeholder="Select unit",
             required=True,
@@ -92,7 +94,7 @@ with tab2:
         )
         convert_to = st.selectbox(
             "Unit to convert to",
-            ("mg", "g", "kg"),
+            ("mg", "g", "kg", "oz", "lb"),
             index=None,
             placeholder="Select unit",
             required=True,
@@ -141,11 +143,49 @@ with tab3:
         temp_submit = st.form_submit_button(label="Convert", key="temp_convert")
         
     if temp_submit:
-        converted_weight = convert_temp(
+        converted_temp = convert_temp(
             unit_input, cast(str, convert_from), cast(str, convert_to)
         )
 
-        st.session_state.temp_result = f"{unit_input} {convert_from} = {converted_weight} {convert_to}"
+        st.session_state.temp_result = f"{unit_input} {convert_from} = {converted_temp} {convert_to}"
     if st.session_state.get("temp_result"):
         st.success(st.session_state.temp_result)
         st.button("Reset", on_click=reset, args=("temp",), key="temp_reset")
+
+with tab4:
+    with st.form("time", border=False):
+        unit_input = st.number_input(
+            "Enter the time to be converted",
+            value="min",
+            min_value=0,
+            required=True,
+            key="time_input",
+        )
+        convert_from = st.selectbox(
+            "Unit to convert from",
+            ("hrs", "min", "sec"),
+            index=None,
+            placeholder="Select unit",
+            required=True,
+            key="from_time_unit",
+        )
+        convert_to = st.selectbox(
+            "Unit to convert to",
+            ("hrs", "min", "sec"),
+            index=None,
+            placeholder="Select unit",
+            required=True,
+            key="to_time_unit",
+        )
+
+        time_submit = st.form_submit_button(label="Convert", key="time_convert")
+        
+    if time_submit:
+        converted_time = convert_time(
+            unit_input, cast(str, convert_from), cast(str, convert_to)
+        )
+
+        st.session_state.temp_result = f"{unit_input} {convert_from} = {converted_time} {convert_to}"
+    if st.session_state.get("temp_result"):
+        st.success(st.session_state.temp_result)
+        st.button("Reset", on_click=reset, args=("time",), key="time_reset")
